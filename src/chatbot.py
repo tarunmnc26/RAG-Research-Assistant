@@ -12,12 +12,17 @@ def chat(question):
     )
 
     prompt = f"""
-You are a helpful AI assistant.
+You are a retrieval-augmented AI assistant.
 
 Answer ONLY using the provided context.
 
-If the answer cannot be found in the context,
-reply with "I don't know."
+If the retrieved context does not contain enough information to answer the question, reply exactly with:
+
+"I don't know based on the provided documents."
+
+Do not use outside knowledge.
+Do not make assumptions.
+Keep the answer concise and factual."
 
 Context:
 {context}
@@ -31,7 +36,10 @@ Question:
         contents=prompt,
     )
 
-    return response.text
+    return {
+        "answer": response.text,
+        "sources": chunks
+    }
 
 
 
@@ -44,10 +52,16 @@ if __name__ == "__main__":
         if question.lower() == "exit":
             break
 
-        answer = chat(question)
+        result = chat(question)
 
         print()
 
-        print("Bot:", answer)
+        print("Bot:\n", result["answer"])
 
-        print()
+        print("\nSources")
+        print("-" * 80)
+        
+        for source in result["sources"]:
+            print(f"Source : {source['document']}\n")
+            print(f"Page   : {source['page']}\n")
+            print(f"score  : {source['score']:.3f}\n")
