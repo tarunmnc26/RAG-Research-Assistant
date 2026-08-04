@@ -31,8 +31,11 @@ def retrieve(question, k=3):
 
     results = []
 
-    for idx in indices[0]:
-        results.append(metadata[idx])
+    for score, idx in zip(distances[0], indices[0]):
+        if idx != -1:
+            chunk = metadata[idx].copy()
+            chunk["score"] = float(score)
+            results.append(chunk)
 
     return results
 
