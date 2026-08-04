@@ -4,7 +4,7 @@ import numpy as np
 def cosine_similarity(a, b):
     return np.dot(a, b)
 
-import numpy as np
+
 
 
 def maximal_marginal_relevance(

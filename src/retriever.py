@@ -1,8 +1,9 @@
 import numpy as np
 
-from embedding import model
-from utils import load_index, load_metadata, load_embeddings
-from mmr import maximal_marginal_relevance
+from src.embedding import model
+from src.utils import load_index, load_metadata, load_embeddings
+from src.mmr import maximal_marginal_relevance
+from src.config import RETRIEVAL_TOP_K, MMR_TOP_K, MMR_LAMBDA
 
 index = load_index()
 metadata = load_metadata()
@@ -45,7 +46,7 @@ def embed_query(question):
 # Retrieve Top-k Chunks
 # ----------------------------------------
 
-def retrieve(question, k=15):
+def retrieve(question, k=RETRIEVAL_TOP_K):
 
     query_vector = embed_query(question)
 
@@ -78,8 +79,8 @@ def retrieve(question, k=15):
         query_embedding=query_vector[0],
         candidate_embeddings=candidate_embeddings,
         candidate_indices=candidate_indices,
-        k=5,
-        lambda_param=0.7,
+        k=MMR_TOP_K,
+        lambda_param=MMR_LAMBDA,
     )
     
     print("MMR Selected:", selected_indices)

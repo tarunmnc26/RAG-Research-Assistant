@@ -50,3 +50,36 @@ Retrieved Context:
 Generated Answer:
 {answer}
 """
+
+
+
+def build_dataset_prompt(document_name: str, text: str):
+
+    return f"""
+You are creating an evaluation dataset for a Retrieval-Augmented Generation (RAG) system.
+
+Document:
+{document_name}
+
+Below is the content of the document.
+
+{text[:12000]}
+
+Generate EXACTLY 3 questions.
+
+Rules:
+- Every question must be answerable using ONLY this document.
+- Questions should cover different aspects.
+- Return ONLY JSON.
+- Do not include answers.
+
+Return this schema:
+
+[
+    {{
+        "question": "...",
+        "difficulty": "easy | medium | hard",
+        "category": "definition | architecture | comparison | application"
+    }}
+]
+"""

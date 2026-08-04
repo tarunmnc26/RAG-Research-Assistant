@@ -1,0 +1,317 @@
+[
+    {
+        "question": "What is the recommended citation for the report 'Artificial Intelligence and the Future of Teaching and Learning' published in 2023?",
+        "difficulty": "easy",
+        "category": "definition",
+        "id": 1,
+        "document": "ai-report.pdf"
+    },
+    {
+        "question": "What are the four foundations identified in the report for building ethical and equitable AI policies in education?",
+        "difficulty": "medium",
+        "category": "application",
+        "id": 2,
+        "document": "ai-report.pdf"
+    },
+    {
+        "question": "How does the report contrast the 'human-like reasoning' perspective of AI with the 'algorithm that pursues a goal' perspective?",
+        "difficulty": "hard",
+        "category": "comparison",
+        "id": 3,
+        "document": "ai-report.pdf"
+    },
+    {
+        "question": "What is the European Commission's 2018 definition of artificial intelligence?",
+        "difficulty": "easy",
+        "category": "definition",
+        "id": 4,
+        "document": "Artificial-intelligence.pdf"
+    },
+    {
+        "question": "What are the primary differences between first-wave symbolic AI and second-wave data-driven AI?",
+        "difficulty": "medium",
+        "category": "comparison",
+        "id": 5,
+        "document": "Artificial-intelligence.pdf"
+    },
+    {
+        "question": "What are the three main areas for responding to AI opportunities and challenges as outlined in Chapter 4?",
+        "difficulty": "hard",
+        "category": "application",
+        "id": 6,
+        "document": "Artificial-intelligence.pdf"
+    },
+    {
+        "question": "What are the 18 classes included in the DL-Xformer fault and cyberattack taxonomy?",
+        "difficulty": "easy",
+        "category": "definition",
+        "id": 7,
+        "document": "attention.pdf"
+    },
+    {
+        "question": "How does the performance of DL-Xformer in terms of detection time compare to the Dynamic State Estimation-Based Protection (DSE-EBP) method?",
+        "difficulty": "medium",
+        "category": "comparison",
+        "id": 8,
+        "document": "attention.pdf"
+    },
+    {
+        "question": "What is the role of the attention-based scaled dot-product mechanism in the DL-Xformer architecture when processing sliding waveform windows?",
+        "difficulty": "hard",
+        "category": "architecture",
+        "id": 9,
+        "document": "attention.pdf"
+    },
+    {
+        "question": "What is the primary role of combining BERT and GNN in the context of historical document analysis?",
+        "difficulty": "easy",
+        "category": "application",
+        "id": 10,
+        "document": "bert.pdf"
+    },
+    {
+        "question": "What specific components and steps are involved in the proposed BERT-GNN framework for building knowledge graphs from historical texts?",
+        "difficulty": "medium",
+        "category": "architecture",
+        "id": 11,
+        "document": "bert.pdf"
+    },
+    {
+        "question": "How does the performance of the joint BERT-GNN system compare to traditional rule-based techniques and other deep-learning baselines?",
+        "difficulty": "hard",
+        "category": "comparison",
+        "id": 12,
+        "document": "bert.pdf"
+    },
+    {
+        "question": "What is the primary function of the VLQ-ADC system described in the document?",
+        "difficulty": "easy",
+        "category": "definition",
+        "id": 13,
+        "document": "faiss.pdf"
+    },
+    {
+        "question": "What are the limitations of the inverted multi-index (IMI) structure mentioned by the authors regarding certain billion-scale datasets?",
+        "difficulty": "medium",
+        "category": "architecture",
+        "id": 14,
+        "document": "faiss.pdf"
+    },
+    {
+        "question": "Why is the inverted index structure more amenable to GPU-based implementations compared to the inverted multi-index structure?",
+        "difficulty": "hard",
+        "category": "comparison",
+        "id": 15,
+        "document": "faiss.pdf"
+    },
+    {
+        "question": "What is the primary demographic composition of the 475 respondents who participated in the AAAI community survey regarding the future of AI research?",
+        "difficulty": "medium",
+        "category": "application",
+        "id": 16,
+        "document": "future-of-ai-research.pdf"
+    },
+    {
+        "question": "How does the document define the interplay between abduction, deduction, and induction in the context of scientific methodology?",
+        "difficulty": "hard",
+        "category": "definition",
+        "id": 17,
+        "document": "future-of-ai-research.pdf"
+    },
+    {
+        "question": "How has the relationship between AI research and hardware, specifically GPUs, shifted over the last three decades?",
+        "difficulty": "medium",
+        "category": "architecture",
+        "id": 18,
+        "document": "future-of-ai-research.pdf"
+    },
+    {
+        "question": "What is the primary method used to pretrain large language models according to the text?",
+        "difficulty": "easy",
+        "category": "definition",
+        "id": 19,
+        "document": "LLMs.pdf"
+    },
+    {
+        "question": "How do decoder-only architectures differ from encoder architectures in terms of their input processing and output generation?",
+        "difficulty": "medium",
+        "category": "architecture",
+        "id": 20,
+        "document": "LLMs.pdf"
+    },
+    {
+        "question": "What are the three main types of language model architectures described in the document?",
+        "difficulty": "medium",
+        "category": "architecture",
+        "id": 21,
+        "document": "LLMs.pdf"
+    },
+    {
+        "question": "What is the primary motivation for developing StatLoRA in the context of Low-Rank Adaptation (LoRA) rank allocation?",
+        "difficulty": "easy",
+        "category": "definition",
+        "id": 22,
+        "document": "lora.pdf"
+    },
+    {
+        "question": "How does StatLoRA's approach to determining rank allocation differ from previous methods like AdaLoRA and IGU-LoRA?",
+        "difficulty": "medium",
+        "category": "comparison",
+        "id": 23,
+        "document": "lora.pdf"
+    },
+    {
+        "question": "Under what theoretical framework is the test statistic for StatLoRA's component selection derived?",
+        "difficulty": "hard",
+        "category": "architecture",
+        "id": 24,
+        "document": "lora.pdf"
+    },
+    {
+        "question": "What are the three main components that form the tripartite foundation of RAG frameworks as discussed in the survey?",
+        "difficulty": "easy",
+        "category": "architecture",
+        "id": 25,
+        "document": "RAG-survey.pdf"
+    },
+    {
+        "question": "What are the three research paradigms of RAG identified in the paper, and how do they differ in terms of their historical development and complexity?",
+        "difficulty": "medium",
+        "category": "comparison",
+        "id": 26,
+        "document": "RAG-survey.pdf"
+    },
+    {
+        "question": "What are the specific technical challenges associated with the retrieval and generation phases of the Naive RAG paradigm?",
+        "difficulty": "hard",
+        "category": "definition",
+        "id": 27,
+        "document": "RAG-survey.pdf"
+    },
+    {
+        "question": "What are the three specific agent roles utilized in the IteraSim RAG system to manage OpenFOAM case generation?",
+        "difficulty": "easy",
+        "category": "architecture",
+        "id": 28,
+        "document": "rag.pdf"
+    },
+    {
+        "question": "How does the retrieval process of IteraSim RAG address the limitations of single-query, flat retrieval found in previous CFD-based LLM systems?",
+        "difficulty": "medium",
+        "category": "architecture",
+        "id": 29,
+        "document": "rag.pdf"
+    },
+    {
+        "question": "According to Table 1, how does the loop bound of IteraSim RAG compare to previous systems like Foam-Agent 1.0 and 2.0?",
+        "difficulty": "medium",
+        "category": "comparison",
+        "id": 30,
+        "document": "rag.pdf"
+    },
+    {
+        "question": "What are three major limitations of using simple prompting with large language models to answer factual questions?",
+        "difficulty": "medium",
+        "category": "application",
+        "id": 31,
+        "document": "Retrieval.pdf"
+    },
+    {
+        "question": "How does the document define the term 'hallucination' in the context of large language models?",
+        "difficulty": "easy",
+        "category": "definition",
+        "id": 32,
+        "document": "Retrieval.pdf"
+    },
+    {
+        "question": "What is the fundamental difference between sparse retrieval and dense retrieval in an ad hoc IR system architecture?",
+        "difficulty": "hard",
+        "category": "architecture",
+        "id": 33,
+        "document": "Retrieval.pdf"
+    },
+    {
+        "question": "What is the primary function of Generative Artificial Intelligence according to the provided text?",
+        "difficulty": "easy",
+        "category": "definition",
+        "id": 34,
+        "document": "rise-of-llm.pdf"
+    },
+    {
+        "question": "How does the productivity impact of using LLMs as a co-pilot in office automation tools compare to non-use?",
+        "difficulty": "medium",
+        "category": "application",
+        "id": 35,
+        "document": "rise-of-llm.pdf"
+    },
+    {
+        "question": "According to the Google DeepMind classification framework, at what level of AGI are current LLMs such as ChatGPT and Gemini categorized?",
+        "difficulty": "hard",
+        "category": "comparison",
+        "id": 36,
+        "document": "rise-of-llm.pdf"
+    },
+    {
+        "question": "What is the primary reason scientific software often faces issues with technical debt and maintainability according to the report?",
+        "difficulty": "medium",
+        "category": "definition",
+        "id": 37,
+        "document": "scientific-computing-in-the-age-of-agentic-ai-an-exploratory-field-report.pdf"
+    },
+    {
+        "question": "How do coding agents differ from lightweight code suggestion tools in their application to scientific computing?",
+        "difficulty": "medium",
+        "category": "architecture",
+        "id": 38,
+        "document": "scientific-computing-in-the-age-of-agentic-ai-an-exploratory-field-report.pdf"
+    },
+    {
+        "question": "In what specific way does the report categorize the six overlapping forms of projects where coding agents are applied?",
+        "difficulty": "hard",
+        "category": "application",
+        "id": 39,
+        "document": "scientific-computing-in-the-age-of-agentic-ai-an-exploratory-field-report.pdf"
+    },
+    {
+        "question": "What are Large Reasoning Models (LRMs) as defined in the document?",
+        "difficulty": "easy",
+        "category": "definition",
+        "id": 40,
+        "document": "the-illusion-of-thinking.pdf"
+    },
+    {
+        "question": "According to the study, how do the reasoning efforts (measured by tokens) of LRMs change as problem complexity increases beyond a certain threshold?",
+        "difficulty": "medium",
+        "category": "architecture",
+        "id": 41,
+        "document": "the-illusion-of-thinking.pdf"
+    },
+    {
+        "question": "What are the three performance regimes identified when comparing LRMs to standard LLMs under equivalent inference compute?",
+        "difficulty": "hard",
+        "category": "comparison",
+        "id": 42,
+        "document": "the-illusion-of-thinking.pdf"
+    },
+    {
+        "question": "According to the authors, why do language models hallucinate even when they are uncertain of an answer?",
+        "difficulty": "easy",
+        "category": "application",
+        "id": 43,
+        "document": "why-language-models-hallucinate.pdf"
+    },
+    {
+        "question": "What is the mathematical relationship established between generative error rates and the Is-It-Valid (IIV) misclassification rate?",
+        "difficulty": "hard",
+        "category": "architecture",
+        "id": 44,
+        "document": "why-language-models-hallucinate.pdf"
+    },
+    {
+        "question": "How does the training of language models differ from how humans learn to express uncertainty in the 'school of hard knocks'?",
+        "difficulty": "medium",
+        "category": "comparison",
+        "id": 45,
+        "document": "why-language-models-hallucinate.pdf"
+    }
+]

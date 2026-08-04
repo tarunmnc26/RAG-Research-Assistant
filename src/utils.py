@@ -3,6 +3,7 @@ import faiss
 from pathlib import Path
 import numpy as np
 
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 INDEX_DIR = BASE_DIR / "index"
 

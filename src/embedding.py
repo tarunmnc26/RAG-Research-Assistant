@@ -1,6 +1,7 @@
 from sentence_transformers import SentenceTransformer
+from src.config import EMBEDDING_MODEL
 
-model = SentenceTransformer("BAAI/bge-small-en-v1.5")
+model = SentenceTransformer(EMBEDDING_MODEL)
 
 
 def generate_embeddings(chunks):

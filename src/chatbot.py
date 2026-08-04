@@ -1,6 +1,8 @@
-from retriever import retrieve, expand_context
-from config import SIMILARITY_THRESHOLD, client
-from verifier import verify_answer
+from src.retriever import retrieve, expand_context
+from src.config import SIMILARITY_THRESHOLD, client
+from src.verifier import verify_answer
+from src.config import PARENT_WINDOW,LLM_MODEL
+from src.prompt_builder import build_answer_prompt
 
 
 def chat(question):
@@ -25,7 +27,7 @@ def chat(question):
 
     chunks = expand_context(
         retrieved_chunks,
-        window=1,
+        window=PARENT_WINDOW,
     )
 
     context = "\n\n".join(
@@ -33,30 +35,13 @@ def chat(question):
         for chunk in chunks
     )
 
-    prompt = f"""
-You are a retrieval-augmented AI assistant.
-
-Use ONLY the retrieved context below to answer the user's question.
-
-If the context partially answers the question, provide the best possible answer using only that information.
-
-If the context contains no relevant information, reply exactly:
-
-"I don't know based on the provided documents."
-
-Do NOT use outside knowledge.
-Do NOT invent facts.
-Keep the answer concise and factual.
-
-Context:
-{context}
-
-Question:
-{question}
-"""
+    prompt = build_answer_prompt(
+        question=question,
+        context=context,
+    )
 
     response = client.models.generate_content(
-        model="gemini-3.1-flash-lite",
+        model=LLM_MODEL,
         contents=prompt,
     )
 
