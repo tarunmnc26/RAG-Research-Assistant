@@ -34,7 +34,7 @@ def load_pdf(pdf_path: Path):
 
         pages.append(
             {
-                "source": pdf_path.name,
+                "document": pdf_path.name,
                 "page": page_number + 1,
                 "text": page.get_text(),
             }
