@@ -1,10 +1,15 @@
-from retriever import retrieve
+from retriever import retrieve,expand_context
 from config import client
-
+from verifier import verify_answer
 
 def chat(question):
 
-    chunks = retrieve(question)
+    retrieved_chunks = retrieve(question)
+
+    chunks = expand_context(
+        retrieved_chunks,
+        window=1,
+    )
 
     context = "\n\n".join(
         chunk["text"]
@@ -35,10 +40,15 @@ Question:
         model="gemini-3.1-flash-lite",
         contents=prompt,
     )
-
+    verification = verify_answer(
+        question,
+        context,
+        response.text,
+    )
     return {
         "answer": response.text,
-        "sources": chunks
+        "sources": chunks,
+        "verification": verification
     }
 
 
@@ -65,3 +75,13 @@ if __name__ == "__main__":
             print(f"Source : {source['document']}\n")
             print(f"Page   : {source['page']}\n")
             print(f"score  : {source['score']:.3f}\n")
+            
+        print("\nVerification")
+        print("-" * 40)
+
+        if result["verification"].verified:
+            print("✅ Supported")
+        else:
+            print("❌ Unsupported")
+
+        print(result["verification"].reason)            

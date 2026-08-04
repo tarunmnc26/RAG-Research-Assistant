@@ -1,5 +1,20 @@
-venv/
-.env
+# Python
 __pycache__/
-*.pyc
-index/
+
+# Virtual Environment
+venv/
+.venv/
+
+# Environment Variables
+.env
+
+# FAISS
+index.faiss
+metadata.pkl
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

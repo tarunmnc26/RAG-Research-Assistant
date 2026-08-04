@@ -6,6 +6,24 @@ from utils import load_index, load_metadata
 index = load_index()
 metadata = load_metadata()
 
+# ----------------------------------------
+# Metadata Lookup
+# ----------------------------------------
+
+metadata_lookup = {}
+
+for chunk in metadata:
+    key = (
+        chunk["document"],
+        chunk["page"],
+        chunk["chunk_index"],
+    )
+    metadata_lookup[key] = chunk
+
+
+# ----------------------------------------
+# Query Embedding
+# ----------------------------------------
 
 def embed_query(question):
 
@@ -20,6 +38,11 @@ def embed_query(question):
         dtype=np.float32,
     )
 
+
+# ----------------------------------------
+# Retrieve Top-k Chunks
+# ----------------------------------------
+
 def retrieve(question, k=3):
 
     query_vector = embed_query(question)
@@ -32,12 +55,64 @@ def retrieve(question, k=3):
     results = []
 
     for score, idx in zip(distances[0], indices[0]):
-        if idx != -1:
-            chunk = metadata[idx].copy()
-            chunk["score"] = float(score)
-            results.append(chunk)
+
+        if idx == -1:
+            continue
+
+        chunk = metadata[idx].copy()
+
+        chunk["score"] = float(score)
+
+        results.append(chunk)
 
     return results
+
+
+# ----------------------------------------
+# Parent / Neighbor Context Expansion
+# ----------------------------------------
+
+def expand_context(results, window=1):
+
+    expanded = []
+
+    seen = set()
+
+    for chunk in results:
+
+        document = chunk["document"]
+        page = chunk["page"]
+        chunk_index = chunk["chunk_index"]
+
+        for offset in range(-window, window + 1):
+
+            key = (
+                document,
+                page,
+                chunk_index + offset,
+            )
+
+            neighbour = metadata_lookup.get(key)
+
+            if neighbour is None:
+                continue
+
+            if neighbour["chunk_id"] in seen:
+                continue
+
+            expanded.append(neighbour)
+
+            seen.add(neighbour["chunk_id"])
+
+    expanded.sort(
+        key=lambda x: (
+            x["document"],
+            x["page"],
+            x["chunk_index"],
+        )
+    )
+
+    return expanded
 
 
 # if __name__ == "__main__":
