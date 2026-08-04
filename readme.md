@@ -194,7 +194,7 @@ RAG-Research-Assistant/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<tarunmnc26>/RAG-Research-Assistant.git
+git clone https://github.com/tarunmnc26/RAG-Research-Assistant.git
 
 cd RAG-Research-Assistant
 ```
