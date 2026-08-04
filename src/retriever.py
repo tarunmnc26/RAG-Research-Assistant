@@ -1,10 +1,11 @@
 import numpy as np
 
 from embedding import model
-from utils import load_index, load_metadata
+from utils import load_index, load_metadata, load_embeddings
 
 index = load_index()
 metadata = load_metadata()
+embeddings = load_embeddings()
 
 # ----------------------------------------
 # Metadata Lookup
@@ -43,7 +44,7 @@ def embed_query(question):
 # Retrieve Top-k Chunks
 # ----------------------------------------
 
-def retrieve(question, k=3):
+def retrieve(question, k=15):
 
     query_vector = embed_query(question)
 

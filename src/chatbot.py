@@ -1,10 +1,27 @@
-from retriever import retrieve,expand_context
-from config import client
+from retriever import retrieve, expand_context
+from config import SIMILARITY_THRESHOLD, client
 from verifier import verify_answer
+
 
 def chat(question):
 
     retrieved_chunks = retrieve(question)
+
+    if not retrieved_chunks:
+        return {
+            "answer": "No relevant documents were found.",
+            "sources": [],
+            "verification": None,
+        }
+
+    print("Top Score:", retrieved_chunks[0]["score"])
+
+    if retrieved_chunks[0]["score"] < SIMILARITY_THRESHOLD:
+        return {
+            "answer": "I couldn't find relevant information in the indexed documents.",
+            "sources": [],
+            "verification": None,
+        }
 
     chunks = expand_context(
         retrieved_chunks,
@@ -19,15 +36,17 @@ def chat(question):
     prompt = f"""
 You are a retrieval-augmented AI assistant.
 
-Answer ONLY using the provided context.
+Use ONLY the retrieved context below to answer the user's question.
 
-If the retrieved context does not contain enough information to answer the question, reply exactly with:
+If the context partially answers the question, provide the best possible answer using only that information.
+
+If the context contains no relevant information, reply exactly:
 
 "I don't know based on the provided documents."
 
-Do not use outside knowledge.
-Do not make assumptions.
-Keep the answer concise and factual."
+Do NOT use outside knowledge.
+Do NOT invent facts.
+Keep the answer concise and factual.
 
 Context:
 {context}
@@ -40,17 +59,18 @@ Question:
         model="gemini-3.1-flash-lite",
         contents=prompt,
     )
+
     verification = verify_answer(
         question,
         context,
         response.text,
     )
+
     return {
         "answer": response.text,
         "sources": chunks,
-        "verification": verification
+        "verification": verification,
     }
-
 
 
 if __name__ == "__main__":
@@ -64,24 +84,45 @@ if __name__ == "__main__":
 
         result = chat(question)
 
+        print("\nBot:\n")
+        print(result["answer"])
+
+        if result["sources"]:
+
+            print("\nSources")
+            print("-" * 60)
+
+            seen = set()
+
+            for source in result["sources"]:
+
+                key = (
+                    source["document"],
+                    source["page"],
+                )
+
+                if key in seen:
+                    continue
+
+                seen.add(key)
+
+                print(f"{source['document']} (Page {source['page']})")
+
+                if "score" in source:
+                    print(f"Similarity : {source['score']:.3f}")
+
+                print()
+
+        if result["verification"] is not None:
+
+            print("Verification")
+            print("-" * 40)
+
+            if result["verification"].verified:
+                print("✅ Supported")
+            else:
+                print("❌ Unsupported")
+
+            print(result["verification"].reason)
+
         print()
-
-        print("Bot:\n", result["answer"])
-
-        print("\nSources")
-        print("-" * 80)
-        
-        for source in result["sources"]:
-            print(f"Source : {source['document']}\n")
-            print(f"Page   : {source['page']}\n")
-            print(f"score  : {source['score']:.3f}\n")
-            
-        print("\nVerification")
-        print("-" * 40)
-
-        if result["verification"].verified:
-            print("✅ Supported")
-        else:
-            print("❌ Unsupported")
-
-        print(result["verification"].reason)            

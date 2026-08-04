@@ -1,6 +1,7 @@
 import pickle
 import faiss
 from pathlib import Path
+import numpy as np
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 INDEX_DIR = BASE_DIR / "index"
@@ -40,4 +41,12 @@ def load_metadata():
         "rb"
     ) as f:
 
-        return pickle.load(f)        
+        return pickle.load(f)      
+    
+import numpy as np
+
+def save_embeddings(embeddings):
+    np.save("embeddings.npy", embeddings)
+
+def load_embeddings():
+    return np.load("embeddings.npy")      

@@ -4,7 +4,7 @@ import fitz
 from chunker import chunk_pages
 from embedding import generate_embeddings
 from faiss_index import build_faiss_index
-from utils import save_index, save_metadata
+from utils import save_embeddings, save_index, save_metadata
 # ----------------------------
 # Paths
 # ----------------------------
@@ -81,6 +81,8 @@ if __name__ == "__main__":
     chunks = chunk_pages(pages)
 
     embeddings = generate_embeddings(chunks)
+    
+    save_embeddings(embeddings)
 
     index = build_faiss_index(embeddings)
 
