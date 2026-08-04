@@ -2,6 +2,7 @@ import numpy as np
 
 from embedding import model
 from utils import load_index, load_metadata, load_embeddings
+from mmr import maximal_marginal_relevance
 
 index = load_index()
 metadata = load_metadata()
@@ -53,16 +54,54 @@ def retrieve(question, k=15):
         k,
     )
 
+    # ----------------------------------
+    # Remove invalid indices
+    # ----------------------------------
+
+    candidate_indices = [
+        idx
+        for idx in indices[0]
+        if idx != -1
+    ]
+
+    # ----------------------------------
+    # Get candidate embeddings
+    # ----------------------------------
+
+    candidate_embeddings = embeddings[candidate_indices]
+
+    # ----------------------------------
+    # Apply MMR
+    # ----------------------------------
+
+    selected_indices = maximal_marginal_relevance(
+        query_embedding=query_vector[0],
+        candidate_embeddings=candidate_embeddings,
+        candidate_indices=candidate_indices,
+        k=5,
+        lambda_param=0.7,
+    )
+    
+    print("MMR Selected:", selected_indices)
+
+    # ----------------------------------
+    # Build final results
+    # ----------------------------------
+
     results = []
 
-    for score, idx in zip(distances[0], indices[0]):
-
-        if idx == -1:
-            continue
+    for idx in selected_indices:
 
         chunk = metadata[idx].copy()
 
-        chunk["score"] = float(score)
+        score = float(
+            np.dot(
+                embeddings[idx],
+                query_vector[0],
+            )
+        )
+
+        chunk["score"] = score
 
         results.append(chunk)
 

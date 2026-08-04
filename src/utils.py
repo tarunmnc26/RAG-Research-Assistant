@@ -46,7 +46,9 @@ def load_metadata():
 import numpy as np
 
 def save_embeddings(embeddings):
-    np.save("embeddings.npy", embeddings)
+    with open(INDEX_DIR / "embeddings.npy", "wb") as f:
+        np.save(f, embeddings)
 
 def load_embeddings():
-    return np.load("embeddings.npy")      
+    with open(INDEX_DIR / "embeddings.npy", "rb") as f:
+        return np.load(f)      
