@@ -46,33 +46,33 @@ Beyond question answering, the project includes an **automated evaluation framew
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
 
-    subgraph Indexing
-        A["Research Papers"]
-        B["PDF Loader"]
-        C["Recursive Chunking"]
-        D["BGE Embeddings"]
-        E["FAISS Index"]
+    subgraph Offline Indexing
+        A[Research Papers]
+        B[PDF Loader]
+        C[Recursive Chunking]
+        D[BGE Embeddings]
+        E[FAISS Index]
 
         A --> B --> C --> D --> E
     end
 
-    subgraph Retrieval
-        Q["User Query"]
-        QE["Query Embedding"]
-        F["FAISS Search"]
-        G["MMR Reranking"]
-        H["Parent Context Expansion"]
-        I["Prompt Builder"]
-        J["Gemini"]
-        K["Answer Verification"]
-        L["Final Response"]
+    subgraph Online Retrieval
+        F[User Query]
+        G[Query Embedding]
+        H[FAISS Search]
+        I[MMR Reranking]
+        J[Parent Context Expansion]
+        K[Prompt Builder]
+        L[Gemini]
+        M[Answer Verification]
+        N[Final Response]
 
-        Q --> QE --> F --> G --> H --> I --> J --> K --> L
+        F --> G --> H --> I --> J --> K --> L --> M --> N
     end
 
-    E --> F
+    E --> H
 ```
 
 
