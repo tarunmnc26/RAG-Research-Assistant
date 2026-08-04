@@ -53,33 +53,45 @@ Generated Answer:
 
 
 
-def build_dataset_prompt(document_name: str, text: str):
+def build_dataset_prompt(
+    document_name: str,
+    page_number: int,
+    text: str,
+):
 
     return f"""
-You are creating an evaluation dataset for a Retrieval-Augmented Generation (RAG) system.
+You are generating an evaluation dataset for a Retrieval-Augmented Generation (RAG) system.
 
 Document:
 {document_name}
 
-Below is the content of the document.
+Page:
+{page_number}
 
-{text[:12000]}
+Content:
+{text}
 
-Generate EXACTLY 3 questions.
+Generate EXACTLY ONE high-quality question.
 
 Rules:
-- Every question must be answerable using ONLY this document.
-- Questions should cover different aspects.
-- Return ONLY JSON.
-- Do not include answers.
 
-Return this schema:
+- The answer must be explicitly contained in THIS PAGE ONLY.
+- Do NOT use information from other pages.
+- Prefer conceptual or technical questions over trivial facts.
+- Avoid questions that require outside knowledge.
+- Avoid yes/no questions.
 
-[
-    {{
-        "question": "...",
-        "difficulty": "easy | medium | hard",
-        "category": "definition | architecture | comparison | application"
-    }}
-]
+Return ONLY JSON.
+
+Schema:
+
+{{
+    "questions": [
+        {{
+            "question": "...",
+            "difficulty": "easy | medium | hard",
+            "category": "definition | architecture | comparison | application"
+        }}
+    ]
+}}
 """

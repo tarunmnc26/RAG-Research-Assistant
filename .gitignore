@@ -1,20 +1,13 @@
-# Python
-__pycache__/
-
-# Virtual Environment
 venv/
-.venv/
-
-# Environment Variables
 .env
+__pycache__/
+*.pyc
 
-# FAISS
-index.faiss
-metadata.pkl
+index/
+*.pkl
 
-# VS Code
+src/evaluation/dataset.json
+src/evaluation/results.csv
+
+.idea/
 .vscode/
-
-# OS
-.DS_Store
-Thumbs.db

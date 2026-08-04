@@ -6,6 +6,16 @@ from google import genai
 
 load_dotenv()
 
+MIN_PAGE_WORDS = 100
+
+REQUESTS_PER_MINUTE = 15
+
+REQUEST_INTERVAL = 60 / REQUESTS_PER_MINUTE
+
+MAX_RETRIES = 3
+
+RETRY_DELAY = 10
+
 # --------------------------------------------------
 # Paths
 # --------------------------------------------------

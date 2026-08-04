@@ -82,8 +82,6 @@ def retrieve(question, k=RETRIEVAL_TOP_K):
         k=MMR_TOP_K,
         lambda_param=MMR_LAMBDA,
     )
-    
-    print("MMR Selected:", selected_indices)
 
     # ----------------------------------
     # Build final results

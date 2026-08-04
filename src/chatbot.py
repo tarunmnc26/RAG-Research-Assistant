@@ -16,7 +16,6 @@ def chat(question):
             "verification": None,
         }
 
-    print("Top Score:", retrieved_chunks[0]["score"])
 
     if retrieved_chunks[0]["score"] < SIMILARITY_THRESHOLD:
         return {
@@ -56,6 +55,58 @@ def chat(question):
         "sources": chunks,
         "verification": verification,
     }
+    
+def format_sources(sources):
+    """
+    Merge consecutive pages belonging to the same document.
+    """
+
+    documents = {}
+
+    for source in sources:
+
+        document = source["document"]
+        page = source["page"]
+
+        documents.setdefault(document, set()).add(page)
+
+    formatted = []
+
+    for document, pages in documents.items():
+
+        pages = sorted(pages)
+
+        ranges = []
+
+        start = pages[0]
+        end = pages[0]
+
+        for page in pages[1:]:
+
+            if page == end + 1:
+                end = page
+            else:
+
+                if start == end:
+                    ranges.append(f"{start}")
+                else:
+                    ranges.append(f"{start}-{end}")
+
+                start = end = page
+
+        if start == end:
+            ranges.append(f"{start}")
+        else:
+            ranges.append(f"{start}-{end}")
+
+        formatted.append(
+            (
+                document,
+                ", ".join(ranges),
+            )
+        )
+
+    return formatted    
 
 
 if __name__ == "__main__":
@@ -77,26 +128,9 @@ if __name__ == "__main__":
             print("\nSources")
             print("-" * 60)
 
-            seen = set()
+            for document, pages in format_sources(result["sources"]):
 
-            for source in result["sources"]:
-
-                key = (
-                    source["document"],
-                    source["page"],
-                )
-
-                if key in seen:
-                    continue
-
-                seen.add(key)
-
-                print(f"{source['document']} (Page {source['page']})")
-
-                if "score" in source:
-                    print(f"Similarity : {source['score']:.3f}")
-
-                print()
+                print(f"{document} (Pages {pages})")
 
         if result["verification"] is not None:
 
